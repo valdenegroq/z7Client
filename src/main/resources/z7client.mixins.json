@@ -1,1 +1,0 @@
-{"required":true,"package":"berny.client.mixin","compatibilityLevel":"JAVA_21","client":["OutlineMixin","ButtonMixin","BackgroundMixin","ColorMixin"],"injectors":{"defaultRequire":1}}
