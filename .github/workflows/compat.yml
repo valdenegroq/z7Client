@@ -1,0 +1,41 @@
+name: compat
+on: [workflow_dispatch]
+jobs:
+  port:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21.1', '1.21.3', '1.21.4', '1.21.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.12' }
+      - run: |
+          V=${{ matrix.mc }}
+          YARN=$(curl -sSf https://meta.fabricmc.net/v2/versions/yarn/$V | jq -r '.[0].version')
+          API=$(curl -sSfg "https://api.modrinth.com/v2/project/fabric-api/version?game_versions=[%22$V%22]" | jq -r '.[0].version_number')
+          gradle build -Pmc=$V -Pyarn=$YARN -Papi=$API
+      - uses: actions/upload-artifact@v4
+        with: { name: 'z7client-${{ matrix.mc }}', path: build/libs/*.jar }
+  port-1-21-11:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.2.1' }
+      - run: |
+          sed -i "s/id 'fabric-loom' version '1.9-SNAPSHOT'/id 'fabric-loom' version '1.14-SNAPSHOT'/; s/fabric-loader:0.16.10/fabric-loader:0.18.4/" build.gradle
+          gradle build -Pmc=1.21.11 -Pyarn=1.21.11+build.4 -Papi=0.141.1+1.21.11 2>&1 | tee errores-1.21.11.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z7client-1.21.11
+          path: |
+            build/libs/*.jar
+            errores-1.21.11.txt
