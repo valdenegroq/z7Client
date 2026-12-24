@@ -1,0 +1,16 @@
+plugins { id 'fabric-loom' version '1.9-SNAPSHOT' }
+version = '0.1.0'
+base { archivesName = 'z7client' }
+def mc = findProperty('mc') ?: '1.21.4'
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings "net.fabricmc:yarn:${findProperty('yarn') ?: '1.21.4+build.8'}:v2"
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${findProperty('api') ?: '0.119.2+1.21.4'}"
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+processResources {
+    def v = findProperty('mc') ?: '1.21.4'
+    inputs.property 'mc', v
+    filesMatching('fabric.mod.json') { expand mc: v }
+}
