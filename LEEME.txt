@@ -1,0 +1,11 @@
+1. Compila: con JDK 21 y Gradle 8.12 ejecuta "gradle build".
+2. Copia build/libs/z7client-0.1.0.jar a la carpeta launcher y llamalo z7client.jar
+3. Ejecuta: python launcher/z7launcher.py (requiere Python 3 y el launcher oficial de Minecraft).
+En el juego: Shift derecho abre el menu (se puede cambiar). Clic activa; engranaje o clic derecho configura.
+Amigos: Ajustes > Amigos. No se les ataca (ni a mano) ni salen en el ESP.
+Clic derecho en un modulo abre su configuracion. La tecla del menu tambien esta en Controles de Minecraft.
+AntiStaff: WATCHING YOU = staff oculto en TAB a 32 bloques o menos; no indica que te mire.
+ESP: clic derecho en un modulo ESP para modo (Outline/Box/2D/Filled), color, tracer y distancia.
+HUD: menu > HUD. Arrastra, rueda para tamano, clic derecho para ocultar.
+Visual: TargetESP, CircleESP, GhostESP y Nametags.
+Perfiles: Ajustes > Perfiles. Otras versiones: Actions > compat (diagnostico).

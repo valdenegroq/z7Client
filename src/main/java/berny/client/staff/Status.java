@@ -1,0 +1,3 @@
+package berny.client.staff;
+
+public enum Status { VISIBLE, ABSENT, POSSIBLE_VANISH, ENTITY_NO_TAB, INSUFFICIENT, DISCONNECTED, WATCHING }
