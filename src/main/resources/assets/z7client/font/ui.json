@@ -1,4 +1,0 @@
-{"providers":[
- {"type":"ttf","file":"z7client:lato.ttf","size":9.5,"oversample":6,"shift":[0,0.5]},
- {"type":"reference","id":"minecraft:default"}
-]}
