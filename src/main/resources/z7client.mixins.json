@@ -1,0 +1,1 @@
+{"required":true,"package":"berny.client.mixin","compatibilityLevel":"JAVA_21","client":["OutlineMixin","ButtonMixin","BackgroundMixin","ColorMixin","CameraMixin","LookMixin","InputMixin","UseCooldownAccessor","LedgeMixin","HurtCamMixin","SkyMixin"],"injectors":{"defaultRequire":1}}

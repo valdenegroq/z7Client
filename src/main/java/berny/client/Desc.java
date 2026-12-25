@@ -1,0 +1,124 @@
+package berny.client;
+
+import java.util.*;
+
+/** Descripcion de cada modulo. */
+public final class Desc {
+    private static final Map<String, String> D = new HashMap<>();
+    static {
+        String all = """
+Entrenar: BotNethPot=Aprende de tus peleas de NethPot
+Entrenar: BotCrystal=Aprende de tus peleas con cristales
+Entrenar: BotMace=Aprende de tus peleas con maza
+Entrenar: BotUHC=Aprende de tus peleas UHC
+KillAura=Ataca a cualquier entidad cercana
+PlayerAura=Ataca solo a jugadores cercanos
+MobAura=Ataca solo a monstruos cercanos
+AutoCrit=Se acerca y golpea cayendo para hacer criticos
+TriggerBot=Golpea lo que tengas en la mira
+AutoTotem=Mantiene un totem en la mano secundaria
+OffhandGapple=Pone manzanas encantadas en la otra mano
+OffhandCrystal=Pone cristales en la otra mano
+AutoSword=Cambia a la espada al mirar a alguien
+CrystalBreaker=Rompe cristales cercanos
+AutoXP=Lanza botellas de experiencia con clic derecho
+Reach=Aumenta tu alcance; el servidor puede rechazarlo
+AimAssist=Ayuda a apuntar mientras atacas
+AutoStunSlam=Hacha al escudo y maza al instante
+AutoMace=Cambia a la maza al caer sobre el rival
+ShieldBreaker=Usa el hacha contra escudos
+Surround=Rodea tus pies con obsidiana
+AutoTrap=Encierra al rival con obsidiana
+BotNethPot=Pelea solo con espada y pociones
+BotCrystal=Pelea solo con cristales
+BotMace=Pelea solo con maza, viento y elytra
+BotUHC=Pelea solo con arco, escudo y hacha
+Sprint=Corre siempre
+AutoWalk=Camina solo
+AutoJump=Salta al moverte
+AutoSneak=Se mantiene agachado
+AutoSwim=Nada hacia arriba
+Speed=Te mueve mas rapido
+Step=Sube bloques sin saltar
+Spider=Escala paredes
+Glide=Caida lenta
+Flight=Permite volar; muchos servidores lo bloquean
+Jesus=Flota sobre el agua
+ElytraBoost=Acelera al planear
+AutoElytra=Abre la elytra al caer
+AutoFirework=Usa cohetes al planear
+BoatFly=Vuela en bote
+SafeWalk=Evita caer de los bordes
+NoFall=Reduce el dano de caida
+AutoEat=Come cuando tienes hambre
+AutoDisconnect=Se desconecta con poca vida
+AutoRespawn=Reaparece solo
+AutoFish=Pesca solo
+AutoClicker=Animacion de clics repetidos
+AntiAFK=Se mueve para no quedar ausente
+Fullbright=Vision nocturna local
+Haste=Prisa local
+NoBlindness=Quita la ceguera
+NoDarkness=Quita la oscuridad
+NoNausea=Quita las nauseas
+AntiStaff=Avisa de staff posiblemente oculto
+AutoTool=Elige la mejor herramienta
+FastPlace=Coloca bloques mas rapido
+AutoArmor=Equipa armadura en huecos vacios
+ChestStealer=Vacia cofres abiertos
+AutoRefill=Repone la pila que llevas en la mano
+PlayerESP=Resalta jugadores
+MonsterESP=Resalta monstruos
+AnimalESP=Resalta animales
+ItemESP=Resalta objetos del suelo
+CrystalESP=Resalta cristales
+VehicleESP=Resalta vehiculos
+ProjectileESP=Resalta proyectiles
+FrameESP=Resalta marcos
+ArmorStandESP=Resalta soportes de armadura
+StorageESP=Marca cofres y shulkers
+SpawnerESP=Marca spawners
+HoleESP=Marca hoyos seguros
+SkyColor=Cambia el color del cielo
+Halo=Aro luminoso sobre tu cabeza
+TargetGlow=Aura de luz en el objetivo
+BlockTrail=Deja bloques luminosos al caminar
+ArmorHUD=Armadura con iconos y durabilidad
+Keystrokes=Teclas y clics en pantalla
+PotionHUD=Efectos activos y su tiempo
+KeybindHUD=Modulos con tecla asignada
+TargetHUD=Panel del rival
+JumpCircles=Ondas al saltar
+TargetAura=Luces que orbitan al objetivo
+HitParticles=Destellos al golpear
+Trail=Estela al caminar
+ChinaHat=Sombrero de cono
+Notifications=Avisos en pantalla
+TargetESP=Anillos que suben por el objetivo
+GhostESP=Orbes alrededor de jugadores
+Nametags=Nombre y vida sobre jugadores
+CircleESP=Circulo a tu alrededor
+Zoom=Acerca la vista
+Crosshair=Mira personalizada
+Freecam=Camara libre
+NoHurtCam=Sin sacudida al recibir dano
+NoWeather=Quita la lluvia
+KillEffect=Explosion de luz al eliminar
+ProjectileTrail=Estela en proyectiles
+Ambient=Particulas flotantes
+Wings=Alas de luz
+HitStars=Estrellas al golpear
+HitRings=Anillos al golpear
+Fireflies=Luciernagas
+ScreenTint=Filtro de color
+TimeChanger=Cambia la hora
+Clima=Sol, lluvia o tormenta
+HitSound=Sonido al golpear
+PearlParticles=Estela en perlas
+Cape=Capa de luz
+TargetSquare=Cuadro giratorio en el objetivo
+""";
+        for (String line : all.split("\\n")) { int i = line.indexOf(61); if (i > 0) D.put(line.substring(0, i), line.substring(i + 1)); }
+    }
+    public static String of(String name) { return D.getOrDefault(name, "Modulo de z7Client"); }
+}
